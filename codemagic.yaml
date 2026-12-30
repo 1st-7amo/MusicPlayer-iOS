@@ -1,0 +1,11 @@
+workflows:
+  ipa:
+    name: ipa
+    instance_type: mac_mini_m2
+    scripts:
+      - which xcodegen || brew install xcodegen
+      - xcodegen
+      - xcodebuild -project MusicPlayer.xcodeproj -target MusicPlayer -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT=$PWD/out build
+      - mkdir Payload && cp -r out/Release-iphoneos/MusicPlayer.app Payload/ && zip -r MusicPlayer.ipa Payload
+    artifacts:
+      - MusicPlayer.ipa
