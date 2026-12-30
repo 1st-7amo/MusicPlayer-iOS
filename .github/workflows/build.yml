@@ -1,1 +1,13 @@
 
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen
+      - run: xcodebuild -project MusicPlayer.xcodeproj -target MusicPlayer -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT=$PWD/out build
+      - run: mkdir Payload && cp -r out/Release-iphoneos/MusicPlayer.app Payload/ && zip -r MusicPlayer.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: {name: MusicPlayer-ipa, path: MusicPlayer.ipa}
