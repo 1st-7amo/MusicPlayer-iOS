@@ -1,0 +1,16 @@
+name: MusicPlayer
+options: {bundleIdPrefix: com.abomalek}
+targets:
+  MusicPlayer:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [App.swift, Dsp.swift, index.html]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Music Player
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+    settings:
+      base: {SWIFT_VERSION: "5.0", TARGETED_DEVICE_FAMILY: "1"}
